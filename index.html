@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nuzu ✨</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background: #0f0c20; color: #fff; overflow-x: hidden; text-align: center; min-height: 100vh; position: relative; }
+        
+        /* Complete Screen Flow */
+        .screen { display: none; min-height: 100vh; width: 100%; flex-direction: column; justify-content: center; align-items: center; padding: 20px; position: absolute; top: 0; left: 0; }
+        .active { display: flex !important; position: relative; }
+        
+        /* Right Side Se Slide Animation */
+        .slide-in { animation: slideInRight 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Premium Buttons */
+        .btn { background: linear-gradient(45deg, #ff4b91, #ff7676); color: white; border: none; padding: 14px 35px; font-size: 18px; font-weight: bold; border-radius: 25px; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 75, 145, 0.4); transition: 0.3s; margin-top: 25px; text-decoration: none; }
+        .btn:hover { transform: scale(1.05); }
+
+        /* Screens Color Themes */
+        #pass-screen { background: radial-gradient(circle, #1a103c, #05021a); z-index: 10; }
+        .lock-icon { font-size: 50px; margin-bottom: 20px; }
+        input[type="password"] { background: rgba(255,255,255,0.1); border: 2px solid #ff4b91; padding: 12px 20px; width: 250px; border-radius: 25px; color: white; font-size: 18px; text-align: center; outline: none; margin-bottom: 10px; }
+        
+        #wish-screen { background: linear-gradient(to bottom, #110d29, #240b36); }
+        .big-wish { font-size: 42px; font-weight: 900; color: #fff; text-shadow: 0 0 10px #ff4b91, 0 0 20px #ff4b91; line-height: 1.3; }
+        .sub-wish { font-size: 28px; color: #ff7676; font-weight: bold; margin-top: 10px; }
+
+        #cake-screen { background: linear-gradient(to top, #0f0c20, #1f104f); }
+        .cake-container { position: relative; margin: 25px 0; }
+        .cake-emoji { font-size: 100px; display: block; }
+        .candle { font-size: 35px; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); cursor: pointer; transition: 0.3s; }
+        .candle.blown { opacity: 0.3; }
+
+        #game-screen { background: linear-gradient(135deg, #1d0a34, #05021a); }
+        .game-buttons { display: flex; gap: 20px; justify-content: center; position: relative; width: 100%; min-height: 80px; margin-top: 25px; }
+        #yes-btn { background: #28a745; }
+        #no-btn { background: #dc3545; position: relative; }
+
+        /* Final Main Screen with Scrollable Content */
+        #main-screen { background: linear-gradient(to bottom, #0f0c20, #190a35, #2c0936); display: none; flex-direction: column; align-items: center; padding: 40px 20px; width: 100%; overflow-y: auto; min-height: 100vh; }
+        
+        /* Bada Beautiful Letter Box */
+        .letter-box { background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(255, 75, 145, 0.4); border-radius: 20px; padding: 40px 30px; max-width: 650px; width: 100%; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 35px; }
+        .letter-text { font-size: 17px; line-height: 1.9; color: #f0e6ff; text-align: left; white-space: pre-line; }
+        
+        /* Voucher Box */
+        .voucher-box { background: linear-gradient(135deg, #ffe17d, #ffae19); color: #000; padding: 22px; border-radius: 15px; max-width: 550px; width: 100%; margin-bottom: 45px; font-weight: bold; font-size: 18px; cursor: pointer; box-shadow: 0 8px 20px rgba(255, 174, 25, 0.4); }
+
+        /* Gallery Layout - Ek Ke Niche Ek Straight Photos */
+        .gallery-container { width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 30px; align-items: center; margin-top: 25px; }
+        .gallery-title { font-size: 28px; color: #ff4b91; margin-bottom: 15px; font-weight: bold; border-bottom: 2px solid #ff4b91; padding-bottom: 5px; }
+        .img-wrapper { width: 100%; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.7); border: 3px solid rgba(255,255,255,0.15); }
+        .img-wrapper img { width: 100%; height: auto; display: block; object-fit: cover; }
+    </style>
+</head>
+<body>
+
+    <!-- Dono Gaane (Tose Naina aur Pariyon Ki Kahani) -->
+    <audio id="bg-song" src="tose_naina.mp3" loop></audio>
+    <audio id="yes-song" src="pariyon_kahani.mp3" loop></audio>
+
+    <!-- 1. PASSWORD SCREEN -->
+    <div id="pass-screen" class="screen active">
+        <div class="pass-box">
+            <div class="lock-icon">🔒</div>
+            <h2>Authentication Required</h2>
+            <p>Enter the secret code to unlock your surprise</p>
+            <input type="password" id="password-input" placeholder="Enter Password..."><br>
+            <button class="btn" onclick="checkPassword()">Unlock ✨</button>
+        </div>
+    </div>
+
+    <!-- 2. BIG BIRTHDAY WISH SCREEN -->
+    <div id="wish-screen" class="screen">
+        <h1 class="big-wish">HAPPY BIRTHDAY</h1>
+        <h2 class="sub-wish">NUZU 👑</h2>
+        <div style="font-size: 40px; margin: 20px 0;">🎉 🎂 🎈 ✨</div>
+        <button class="btn" onclick="nextScreen('wish-screen', 'cake-screen')">Next Surprise ➔</button>
+    </div>
+
+    <!-- 3. CAKE SCREEN -->
+    <div id="cake-screen" class="screen">
+        <h2 style="color: #ff4b91; font-size: 24px; margin-bottom: 20px;">Make a Wish & Blow the Candle!</h2>
+        <div class="cake-container">
+            <div id="candle-flame" class="candle" onclick="blowCandle()">🔥</div>
+            <div class="cake-emoji">🎂</div>
+        </div>
+        <p id="cake-status" style="color: #ff7676; font-style: italic; font-size: 16px;">Tap the flame to blow it out!</p>
+        <button id="cake-next" class="btn" style="display: none;" onclick="nextScreen('cake-screen', 'game-screen')">Continue ➔</button>
+    </div>
+
+    <!-- 4. PRINCESS QUESTION SCREEN -->
+    <div id="game-screen" class="screen">
+        <div class="question-box">
+            <h2 style="font-size: 24px; line-height: 1.5; padding: 0 10px;">Kya aapko pata hai ki aap poori dunia ki sabse khoobsurat rajkumari ho? 👑</h2>
+            <div class="game-buttons">
+                <button id="yes-btn" class="btn" onclick="playYesGame()">Haan, mujhe pata hai! ❤️</button>
+                <button id="no-btn" class="btn" onmouseover="moveNoButton()" onclick="moveNoButton()">Nahi ❌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. FINAL MAIN SCREEN (REAL BADA LETTER & PHOTOS LINE SE) -->
+    <div id="main-screen">
+        <div class="letter-box">
+            <h3 style="color: #ff4b91; margin-bottom: 25px; font-size: 24px; text-align: center;">🎂 Happy Birthday Naaz 🎂✨</h3>
+            <p class="letter-text">Happy Birthday, Nuzu, Ghost, Doraemon, Daya, Chulbul Pandey, Madam Ji ye sab ho ap ha 👑🤍
+
+Aaj ka din bahut special hai, kyunki aaj ek bahut pyare aur achhe insaan ka birthday hai. 🎂✨
+
+Main dil se dua karta hu ki Allah aapki har khwahish puri kare, aapke har sapne ko haqeeqat banaye, aur aapko hamesha khushi, sukoon aur kamyabi ata farmaye. 🤲🤍
+
+Zindagi me kabhi kabhi mushkil waqt aate hain, kabhi cheezein hamare hisaab se nahi hoti, aur kabhi dil bhi thak jata hai. Lekin ek baat hamesha yaad rakhna: ye waqt bhi guzar jayega. 🌸
+
+Aap jitna sochti ho, usse kahin zyada strong ho. Aur jitni khud ko ordinary samajhti ho, usse kahin zyada special ho. ✨
+
+May your heart always find peace, your mind always find hope, and your life always be filled with reasons to smile. 🤍
+
+Aap haste hue bahut pyari lagti ho, isliye ek chhoti si request hai: chahe jo bhi ho, apni smile ko kabhi mat khona. 🌷😊
+
+Aap khush raho, sehatmand raho, apne sapne poore karo, aur hamesha wahi cute si, thodi si gussu wali, thodi si comedy or ha mujepe gussa nikal ne vali aur bahut hi special Madam Ji bani raho. 👑✨
+
+Stay happy, Princess. You deserve all the love, happiness, peace, and beautiful things life has to offer.
+
+Or ha jo bhi ho khuch bhi me hamesha sath hu thk he koi tension lene ki zarurat nahi he . 🤍👑
+
+Aur akhir me...
+Allah aapko har pareshani se bachaye... sivaye mere. 😂🤍
+
+Happy Birthday once again! 🎂✨🌸
+Have a wonderful year ahead, princess 👑🤍</p>
+        </div>
+
+        <!-- Advance Gift Voucher Box -->
+        <div class="voucher-box" onclick="claimVoucher()">
+            🎁 Click to Open Your Birthday Gift Voucher!
+        </div>
+
+        <h4 class="gallery-title">Memories Gallery</h4>
+        
+        <!-- Yahan photo3 ke badle photo4 set kar diya hai line se -->
+        <div class="gallery-container">
+            <div class="img-wrapper"><img src="photo1.jpg" onerror="this.src='photo1.jpeg'; this.onerror=function(){this.src='photo1.PNG';}"></div>
+            <div class="img-wrapper"><img src="photo2.jpg" onerror="this.src='photo2.jpeg'; this.onerror=function(){this.src='photo2.PNG';}"></div>
+            <div class="img-wrapper"><img src="photo4.jpg" onerror="this.src='photo4.jpeg'; this.onerror=function(){this.src='photo4.PNG';}"></div>
+        </div>
+
+        <p style="color: #aaa; font-size: 14px; margin-top: 50px;">Made with ❤️ for Nuzu</p>
+    </div>
+
+    <script>
+        function nextScreen(currentId, nextId) {
+            document.getElementById(currentId).classList.remove('active');
+            const nextScreenEl = document.getElementById(nextId);
+            nextScreenEl.classList.add('active');
+            nextScreenEl.classList.add('slide-in');
+            window.scrollTo(0, 0);
+        }
+
+        function checkPassword() {
+            var val = document.getElementById('password-input').value;
+            if(val === '0506') {
+                try { document.getElementById('bg-song').play(); } catch(e) {}
+                nextScreen('pass-screen', 'wish-screen');
+            } else {
+                alert('Wrong Secret Code! Try again carefully. ✨');
+            }
+        }
+
+        function blowCandle() {
+            const flame = document.getElementById('candle-flame');
+            flame.innerHTML = "💨";
+            flame.classList.add('blown');
+            document.getElementById('cake-status').innerHTML = "✨ Aapki wish sitaron tak pahunch gayi hai! ✨";
+            document.getElementById('cake-status').style.color = "#28a745";
+            document.getElementById('cake-next').style.display = "inline-block";
+        }
+
+        function moveNoButton() {
+            const noBtn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40) + 20;
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 100) + 50;
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function playYesGame() {
+            try {
+                document.getElementById('bg-song').pause();
+                document.getElementById('yes-song').play();
+            } catch(e) {}
+            document.getElementById('game-screen').classList.remove('active');
+            const mainScr = document.getElementById('main-screen');
+            mainScr.style.display = 'flex';
+            mainScr.classList.add('slide-in');
+            window.scrollTo(0, 0);
+        }
+
+        function claimVoucher() {
+            alert("🎟️ BIRTHDAY VOUCHER UNLOCKED!\n\nTreat Code: [FREE ICE CREAM PARTY + 100% HAPPINESS]\n\nThis voucher is valid forever and can be claimed anytime from Arbaz! 😉");
+        }
+    </script>
+</body>
+</html>
